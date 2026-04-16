@@ -1,0 +1,13 @@
+# This library intentionally ships without active runtime defaults.
+# Define these properties in each consuming application's application.yml:
+# jwt:
+#   secret: ${AUTH_PULSE_JWT_SECRET}
+#   issuer: ${AUTH_PULSE_JWT_ISSUER}
+#   api-versions:
+#     - v1
+#   unsecured-urls:
+#     - /auth/**
+#     - /swagger-ui/**
+#     - /v3/api-docs/**
+#   secured-urls:
+#     - /api/{version}/**

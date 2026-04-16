@@ -1,0 +1,117 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'org.springframework.boot' version '3.2.5' apply false
+    id 'io.spring.dependency-management' version '1.1.5'
+    id 'idea'
+}
+
+group = findProperty('libraryGroup') ?: 'com.middleware'
+version = findProperty('libraryVersion') ?: '1.0.0'
+description = 'Reusable JWT security library for Spring Boot services.'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:3.2.5"
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:2022.0.5"
+    }
+}
+
+def junitVersion = '5.10.2'
+
+dependencies {
+    api 'org.springframework.boot:spring-boot-autoconfigure'
+    api 'org.springframework.boot:spring-boot-starter-security'
+    api 'org.springframework.boot:spring-boot-starter-web'
+    api 'io.jsonwebtoken:jjwt-api:0.11.5'
+
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes(
+                'Implementation-Title': project.name,
+                'Implementation-Version': project.version
+        )
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = findProperty('libraryArtifactId') ?: 'jwt-middleware-advanced'
+
+            pom {
+                name = 'jwt-middleware-advanced'
+                description = project.description
+            }
+        }
+    }
+}
+
+def versionPattern = ~/^(\d+)\.(\d+)\.(\d+)(-.+)?$/
+
+tasks.register('incrementPatchVersion') {
+    description = 'Increments the patch version in gradle.properties.'
+    group = 'versioning'
+
+    doLast {
+        def propertiesFile = file('gradle.properties')
+        if (!propertiesFile.exists()) {
+            throw new GradleException('gradle.properties not found.')
+        }
+
+        def properties = new Properties()
+        propertiesFile.withInputStream { properties.load(it) }
+
+        def currentVersion = properties.getProperty('libraryVersion')
+        def matcher = currentVersion =~ versionPattern
+        if (!matcher.matches()) {
+            throw new GradleException("libraryVersion must use semantic versioning x.y.z, found: ${currentVersion}")
+        }
+
+        def nextPatch = matcher[0][3].toInteger() + 1
+        def suffix = matcher[0][4] ?: ''
+        def nextVersion = "${matcher[0][1]}.${matcher[0][2]}.${nextPatch}${suffix}"
+
+        properties.setProperty('libraryVersion', nextVersion)
+        propertiesFile.withOutputStream {
+            properties.store(it, 'Gradle library coordinates')
+        }
+
+        logger.lifecycle("Incremented libraryVersion from ${currentVersion} to ${nextVersion}")
+    }
+}
+
+tasks.register('publishAndBumpPatchVersion') {
+    description = 'Publishes the current library to Maven Local and then bumps the patch version.'
+    group = 'publishing'
+    dependsOn 'publishToMavenLocal'
+    finalizedBy 'incrementPatchVersion'
+}

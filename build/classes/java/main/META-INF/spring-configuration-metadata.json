@@ -1,0 +1,57 @@
+{
+  "groups": [
+    {
+      "name": "jwt",
+      "type": "com.middleware.jwt.config.JwtSecurityProperties",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "jwt.api-versions",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.authenticated",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.effective-secured-urls",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.effective-unsecured-urls",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.issuer",
+      "type": "java.lang.String",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.permit-all",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.secured-urls",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    },
+    {
+      "name": "jwt.unsecured-urls",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.middleware.jwt.config.JwtSecurityProperties"
+    }
+  ],
+  "hints": []
+}

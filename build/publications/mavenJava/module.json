@@ -1,0 +1,156 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.middleware",
+    "module": "jwt-middleware-advanced",
+    "version": "1.0.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-autoconfigure"
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-security"
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-web"
+        },
+        {
+          "group": "io.jsonwebtoken",
+          "module": "jjwt-api",
+          "version": {
+            "requires": "0.11.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "jwt-middleware-advanced-1.0.2.jar",
+          "url": "jwt-middleware-advanced-1.0.2.jar",
+          "size": 13229,
+          "sha512": "8a6c6d75807b89f2abc10ed695c8126d37e9128136e7992026e301144e22b37d786db00bcd2bc4bc6fd6b75c862c501997d480a991820d181a8b833fd19f81ce",
+          "sha256": "ca18dd3f9343e0b418777ffc936a84bc8a87a77f24d6d7c0ac5907329fed27a8",
+          "sha1": "5e29be78f8d25c1516d1ed59b17a1d30a5910001",
+          "md5": "c49c931fa8ca4ab17e85c1e9f0ab4ca0"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-autoconfigure"
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-security"
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-web"
+        },
+        {
+          "group": "io.jsonwebtoken",
+          "module": "jjwt-api",
+          "version": {
+            "requires": "0.11.5"
+          }
+        },
+        {
+          "group": "io.jsonwebtoken",
+          "module": "jjwt-impl",
+          "version": {
+            "requires": "0.11.5"
+          }
+        },
+        {
+          "group": "io.jsonwebtoken",
+          "module": "jjwt-jackson",
+          "version": {
+            "requires": "0.11.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "jwt-middleware-advanced-1.0.2.jar",
+          "url": "jwt-middleware-advanced-1.0.2.jar",
+          "size": 13229,
+          "sha512": "8a6c6d75807b89f2abc10ed695c8126d37e9128136e7992026e301144e22b37d786db00bcd2bc4bc6fd6b75c862c501997d480a991820d181a8b833fd19f81ce",
+          "sha256": "ca18dd3f9343e0b418777ffc936a84bc8a87a77f24d6d7c0ac5907329fed27a8",
+          "sha1": "5e29be78f8d25c1516d1ed59b17a1d30a5910001",
+          "md5": "c49c931fa8ca4ab17e85c1e9f0ab4ca0"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "jwt-middleware-advanced-1.0.2-sources.jar",
+          "url": "jwt-middleware-advanced-1.0.2-sources.jar",
+          "size": 8038,
+          "sha512": "3b12214ce620a131156b4922f2588cd138ff5481b56e15a7632ac4cb9e8f0e766da485fe3cecbfc9e724c51417a78065fc9bf4a07723d11055e0f4a0f7015943",
+          "sha256": "6fe92fcf73200511300849d391b5c94c3e8df2b343818d9b630c85435b60b736",
+          "sha1": "159ddffc2d37db35ac7787c177f804025b63a8d7",
+          "md5": "5331caf3c12a9bf7816fe7c95ba9fa90"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "jwt-middleware-advanced-1.0.2-javadoc.jar",
+          "url": "jwt-middleware-advanced-1.0.2-javadoc.jar",
+          "size": 113742,
+          "sha512": "e731533d25d32d2a949b4e1e9a50a497e00820ce64d7c654ab438ad754cfd189bb3a270790dd3afee08edcd5efb5a8bd65896a225884045f60a0a8f8851c4efa",
+          "sha256": "198a3a715dc6879d4b91c344dc6a215fb7bc82ec0c6a5ff6150337b7f1e3daa2",
+          "sha1": "42e69e8c1b25c3e882673d8b0da15db667839745",
+          "md5": "d1d3ded5c2d576a19bbd791d8505bf0d"
+        }
+      ]
+    }
+  ]
+}
